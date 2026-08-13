@@ -1,9 +1,15 @@
 # Agent Task Scheduler · Agent 任务调度器
 
-![License](https://img.shields.io/badge/license-MIT-green) ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![GitHub stars](https://img.shields.io/github/stars/wholegale39/agent-scheduler)
+![License](https://img.shields.io/badge/license-MIT-green) ![Python](https://img.shields.io/badge/python-3.10+-blue) ![CI](https://img.shields.io/github/actions/workflow/status/wholegale39/agent-scheduler/ci.yml) ![GitHub stars](https://img.shields.io/github/stars/wholegale39/agent-scheduler)
 
+> 轻量级任务调度器——比 cron 更聪明，专为 Agent 任务设计。任务用自然语言 prompt 定义，支持依赖链编排、失败重试、多平台投递。
 
-轻量级任务调度器——比 cron 更聪明，专为 Agent 任务设计。任务用自然语言 prompt 定义，支持依赖链编排、失败重试、多平台投递。
+## ✨ 亮点
+
+- ⛓️ **依赖链编排** — 收盘汇总→画图→持仓汇总，自动按序执行
+- 🔄 **失败重试** — 任务挂了自动重试，不用人盯着
+- 📮 **多平台投递** — 输出直达飞书/邮箱等目标
+
 
 ## 为什么做这个？
 
