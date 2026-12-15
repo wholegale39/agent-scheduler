@@ -1,0 +1,52 @@
+name: Weekly Health Check
+
+on:
+  schedule:
+    # Every Wednesday at 10:00 Asia/Shanghai (02:00 UTC)
+    - cron: '0 2 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  health-check:
+    name: Run scheduler health check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run health check
+        id: health
+        run: |
+          python3 scripts/health_check.py
+
+      - name: Read health report
+        id: report
+        run: |
+          cat health-report.md
+          echo "report<<EOF" >> $GITHUB_OUTPUT
+          cat health-report.md >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+
+      - name: Create or update health check issue
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: "🏥 Weekly Health Check - ${{ github.run_id }}"
+          content-filepath: health-report.md
+          labels: |
+            health-check
+            automated
+          assignees: wholegale39
